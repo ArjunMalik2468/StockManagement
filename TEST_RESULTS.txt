@@ -1,0 +1,46 @@
+Stock Management System - automated test evidence
+Environment: GCC on Linux (assistant test environment; not the student Windows machine).
+Build: gcc -std=c11 -Wall -Wextra -Werror -pedantic main.c -o stock
+Checks compare required text with actual console output and require exit code 0.
+
+T01 PASS - Empty inventory
+Input: '2\n4\n5\n8\n'
+Verified output: 'No stock items available.'; 'No low-stock items found.'; 'Total stock value: 0.00'; 'Program closed.'
+
+T02 PASS - Add, display, low stock and summary
+Input: '1\nNotebook\nStationery\n10\n2.50\n1\nPen\nStationery\n3\n1.50\n2\n4\n5\n8\n'
+Verified output: 'Notebook: 25.00'; 'Pen: 4.50'; 'Warning: Pen is low in stock'; 'Total stock value: 29.50'; 'Number of low-stock items: 1'
+
+T03 PASS - Update quantity and price
+Input: '1\nNotebook\nStationery\n10\n2.50\n1\nPen\nStationery\n3\n1.50\n3\n1\n1\n4\n3\n2\n2\n2.00\n5\n8\n'
+Verified output: 'Stock updated successfully.'; 'Notebook: 10.00'; 'Pen: 6.00'; 'Total stock value: 16.00'; 'Number of low-stock items: 2'
+
+T04 PASS - Search and delete
+Input: '1\nNotebook\nStationery\n10\n2.50\n1\nPen\nStationery\n3\n1.50\n7\n1\nNotebook\n7\n2\n2\n7\n1\nLaptop\n6\n1\n7\n2\n1\n5\n8\n'
+Verified output: 'Name: Notebook'; 'Name: Pen'; 'Item not found.'; 'Item deleted successfully.'; 'Item number: 1\nName: Pen'; 'Total stock value: 4.50'; 'Number of stock items: 1'
+
+T05 PASS - Low-stock boundary and zero
+Input: '1\nA\nC\n5\n1\n1\nB\nC\n4\n1\n1\nC\nC\n0\n0\n4\n5\n8\n'
+Verified output: 'Warning: B is low in stock'; 'Warning: C is low in stock'; 'Number of low-stock items: 2'; 'Total stock value: 9.00'
+
+T06 PASS - Invalid menu, quantity and price
+Input: '9\nabc\n1x\n1\nA\nC\n-1\n1\nA\nC\n2.5\n1\nA\nC\n2\n-4\n1\nA\nC\n2\nnan\n5\n8\n'
+Verified output: 'Invalid choice.'; 'Invalid quantity.'; 'Invalid price.'; 'Number of stock items: 0'
+
+T07 PASS - Invalid updates preserve original record
+Input: '1\nNotebook\nStationery\n10\n2.50\n1\nPen\nStationery\n3\n1.50\n3\n9\n3\n1\n1\n-2\n3\n1\n2\n2abc\n6\n9\n5\n8\n'
+Verified output: 'Item not found.'; 'Invalid quantity.'; 'Invalid price.'; 'Total stock value: 29.50'
+
+T08 PASS - Blank and overlong names
+Input: '1\n   \n1\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n5\n8\n'
+Verified output: 'Text cannot be empty.'; 'Input is too long.'; 'Number of stock items: 0'
+
+T09 PASS - Array capacity
+Input: 100 generated items followed by add/summary/exit
+Verified output: 'Stock list is full.'; 'Number of stock items: 100'; 'Total stock value: 100.00'
+
+T10 PASS - End of input
+Input: ''
+Verified output: 'Enter your choice: '
+
+Passed: 10/10. Repeat on Windows and collect your own evidence.

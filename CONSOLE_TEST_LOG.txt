@@ -1,0 +1,649 @@
+--- T02 Add, display, low stock and summary ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Warning: Pen is low in stock (3 remaining).
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Notebook: 25.00
+Pen: 4.50
+Total stock value: 29.50
+Number of stock items: 2
+Number of low-stock items: 1
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T03 Update quantity and price ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number: 1. Update quantity
+2. Update price
+Enter choice: Enter new quantity: Stock updated successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery               4             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number: 1. Update quantity
+2. Update price
+Enter choice: Enter new price: Stock updated successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Notebook: 10.00
+Pen: 6.00
+Total stock value: 16.00
+Number of stock items: 2
+Number of low-stock items: 2
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T04 Search and delete ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 1. Search by name
+2. Search by item number
+Enter choice: Enter item name: 
+Item number: 1
+Name: Notebook
+Category: Stationery
+Quantity: 10
+Unit price: 2.50
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 1. Search by name
+2. Search by item number
+Enter choice: Enter item number: 
+Item number: 2
+Name: Pen
+Category: Stationery
+Quantity: 3
+Unit price: 1.50
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 1. Search by name
+2. Search by item number
+Enter choice: Enter item name: Item not found.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number to delete: Item deleted successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 1. Search by name
+2. Search by item number
+Enter choice: Enter item number: 
+Item number: 1
+Name: Pen
+Category: Stationery
+Quantity: 3
+Unit price: 1.50
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Pen: 4.50
+Total stock value: 4.50
+Number of stock items: 1
+Number of low-stock items: 1
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T05 Low-stock boundary and zero ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Warning: B is low in stock (4 remaining).
+Warning: C is low in stock (0 remaining).
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+A: 5.00
+B: 4.00
+C: 0.00
+Total stock value: 9.00
+Number of stock items: 3
+Number of low-stock items: 2
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T06 Invalid menu, quantity and price ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Invalid choice.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Invalid choice.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Invalid choice.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Invalid quantity.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Invalid quantity.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Invalid price.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Invalid price.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Total stock value: 0.00
+Number of stock items: 0
+Number of low-stock items: 0
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T07 Invalid updates preserve original record ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Enter category: Enter quantity: Enter unit price: Item added successfully.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number: Item not found.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number: 1. Update quantity
+2. Update price
+Enter choice: Enter new quantity: Invalid quantity.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number: 1. Update quantity
+2. Update price
+Enter choice: Enter new price: Invalid price.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+No.   Name                 Category          Quantity       Unit price
+1     Notebook             Stationery              10             2.50
+2     Pen                  Stationery               3             1.50
+Enter item number to delete: Item not found.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Notebook: 25.00
+Pen: 4.50
+Total stock value: 29.50
+Number of stock items: 2
+Number of low-stock items: 1
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+
+
+--- T08 Blank and overlong names ---
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Text cannot be empty.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Enter item name: Input is too long.
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: 
+--- Stock Value Summary ---
+Total stock value: 0.00
+Number of stock items: 0
+Number of low-stock items: 0
+
+--- Stock Management System ---
+1. Add stock item
+2. View all stock items
+3. Update stock
+4. View low-stock items
+5. View stock value summary
+6. Delete stock item
+7. Search stock item
+8. Exit
+Enter your choice: Program closed.
+

@@ -1,267 +1,271 @@
-
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include <math.h>
 
 #define MAX 100
+#define LOW_LIMIT 5
 
-char name[MAX][50];
-char category[MAX][50];
+char name[MAX][50], category[MAX][50];
 int quantity[MAX];
-float price[MAX];
+double price[MAX];
 int count = 0;
 
-void clearInput()
+/* Read one line and reject input that does not fit the buffer. */
+int readLine(const char *prompt, char text[], int size)
 {
     int ch;
-    while ((ch = getchar()) != '\n' && ch != EOF)
+    printf("%s", prompt);
+    if (fgets(text, size, stdin) == NULL)
+        return 0;
+    if (strchr(text, '\n') != NULL)
+        text[strcspn(text, "\r\n")] = '\0';
+    else
     {
+        ch = getchar();
+        if (ch != '\n' && ch != EOF)
+        {
+            while ((ch = getchar()) != '\n' && ch != EOF) {}
+            printf("Input is too long.\n");
+            return 0;
+        }
     }
+    return 1;
 }
 
-// Add a new item
-void addStock()
+int readText(const char *prompt, char text[])
+{
+    if (!readLine(prompt, text, 50))
+        return 0;
+    for (int i = 0; text[i] != '\0'; i++)
+        if (!isspace((unsigned char)text[i]))
+            return 1;
+    printf("Text cannot be empty.\n");
+    return 0;
+}
+
+int readInt(const char *prompt, int *value)
+{
+    char input[100], *end;
+    long number;
+    if (!readLine(prompt, input, sizeof(input)))
+        return 0;
+    errno = 0;
+    number = strtol(input, &end, 10);
+    if (end == input || errno == ERANGE || number < 0 || number > INT_MAX)
+        return 0;
+    while (isspace((unsigned char)*end)) end++;
+    if (*end != '\0') return 0;
+    *value = (int)number;
+    return 1;
+}
+
+int readPrice(const char *prompt, double *value)
+{
+    char input[100], *end;
+    double number;
+    if (!readLine(prompt, input, sizeof(input))) return 0;
+    errno = 0;
+    number = strtod(input, &end);
+    if (end == input || errno == ERANGE || !isfinite(number) || number < 0 || number > 1000000000.0)
+        return 0;
+    while (isspace((unsigned char)*end)) end++;
+    if (*end != '\0') return 0;
+    *value = number;
+    return 1;
+}
+
+void addStock(void)
 {
     if (count == MAX)
     {
         printf("Stock list is full.\n");
         return;
     }
-
-    printf("Enter item name: ");
-    if (scanf(" %49[^\n]", name[count]) != 1)
-        return;
-
-    clearInput();
-
-    printf("Enter category: ");
-    if (scanf(" %49[^\n]", category[count]) != 1)
-        return;
-
-    clearInput();
-
-    printf("Enter quantity: ");
-    if (scanf("%d", &quantity[count]) != 1 || quantity[count] < 0)
+    if (!readText("Enter item name: ", name[count])) return;
+    if (!readText("Enter category: ", category[count])) return;
+    if (!readInt("Enter quantity: ", &quantity[count]))
     {
         printf("Invalid quantity.\n");
-        clearInput();
         return;
     }
-    clearInput();
-
-    printf("Enter unit price: ");
-    if (scanf("%f", &price[count]) != 1 ||
-        !isfinite(price[count]) || price[count] < 0)
+    if (!readPrice("Enter unit price: ", &price[count]))
     {
         printf("Invalid price.\n");
-        clearInput();
         return;
     }
-    clearInput();
-
     count++;
     printf("Item added successfully.\n");
 }
 
-// Display all items
-void viewStock()
+void viewStock(void)
 {
     if (count == 0)
     {
         printf("No stock items available.\n");
         return;
     }
-
-    printf("\n%-6s %-20s %-15s %-10s %-10s\n",
-           "No.", "Name", "Category", "Quantity", "Price");
-
+    printf("\n%-5s %-20s %-15s %10s %16s\n", "No.", "Name", "Category", "Quantity", "Unit price");
     for (int i = 0; i < count; i++)
-    {
-        printf("%-6d %-20s %-15s %-10d %-10.2f\n",
-               i + 1, name[i], category[i], quantity[i], price[i]);
-    }
+        printf("%-5d %-20s %-15s %10d %16.2f\n", i+1, name[i], category[i], quantity[i], price[i]);
 }
 
-// Update quantity or price
-void updateStock()
+void updateStock(void)
 {
     int item, option;
-
     viewStock();
-
-    if (count == 0)
-        return;
-
-    printf("Enter item number: ");
-
-    if (scanf("%d", &item) != 1 || item < 1 || item > count)
+    if (count == 0) return;
+    if (!readInt("Enter item number: ", &item) || item < 1 || item > count)
     {
-        clearInput();
         printf("Item not found.\n");
         return;
     }
-
-    clearInput();
     item--;
-
-    printf("1. Update quantity\n");
-    printf("2. Update price\n");
-    printf("Enter choice: ");
-
-    if (scanf("%d", &option) != 1)
-    {
-        clearInput();
-        printf("Invalid choice.\n");
-        return;
-    }
-
-    clearInput();
-
+    printf("1. Update quantity\n2. Update price\n");
+    if (!readInt("Enter choice: ", &option)) option = 0;
     if (option == 1)
     {
-        int newQuantity;
-
-        printf("Enter new quantity: ");
-
-        if (scanf("%d", &newQuantity) != 1 || newQuantity < 0)
+        if (!readInt("Enter new quantity: ", &quantity[item]))
         {
-            clearInput();
             printf("Invalid quantity.\n");
             return;
         }
-
-        quantity[item] = newQuantity;
     }
     else if (option == 2)
     {
-        float newPrice;
-
-        printf("Enter new price: ");
-
-        if (scanf("%f", &newPrice) != 1 ||
-            !isfinite(newPrice) || newPrice < 0)
+        if (!readPrice("Enter new price: ", &price[item]))
         {
-            clearInput();
             printf("Invalid price.\n");
             return;
         }
-
-        price[item] = newPrice;
     }
     else
     {
         printf("Invalid choice.\n");
         return;
     }
-
-    clearInput();
     printf("Stock updated successfully.\n");
 }
 
-// Find items with quantity below 5
-void lowStock()
+void lowStock(void)
 {
     int found = 0;
-
     for (int i = 0; i < count; i++)
-    {
-        if (quantity[i] < 5)
+        if (quantity[i] < LOW_LIMIT)
         {
-            printf("Warning: %s is low in stock (%d remaining).\n",
-                   name[i], quantity[i]);
-
+            printf("Warning: %s is low in stock (%d remaining).\n", name[i], quantity[i]);
             found = 1;
         }
-    }
-
-    if (found == 0)
-        printf("No low-stock items found.\n");
+    if (!found) printf("No low-stock items found.\n");
 }
 
-// Calculate individual and total stock value
-void stockSummary()
+void stockSummary(void)
 {
-    double total = 0;
-    double value;
+    double total = 0, value;
     int low = 0;
-
     printf("\n--- Stock Value Summary ---\n");
-
     for (int i = 0; i < count; i++)
     {
-        value = (double)quantity[i] * price[i];
-
+        value = quantity[i] * price[i];
         printf("%s: %.2f\n", name[i], value);
-
         total += value;
-
-        if (quantity[i] < 5)
-            low++;
+        if (quantity[i] < LOW_LIMIT) low++;
     }
-
-    printf("\nTotal stock value: %.2f\n", total);
+    printf("Total stock value: %.2f\n", total);
     printf("Number of stock items: %d\n", count);
     printf("Number of low-stock items: %d\n", low);
 }
 
-int main()
+void deleteStock(void)
+{
+    int item;
+    viewStock();
+    if (count == 0) return;
+    if (!readInt("Enter item number to delete: ", &item) || item < 1 || item > count)
+    {
+        printf("Item not found.\n");
+        return;
+    }
+    /* Shift all four arrays so the remaining records stay aligned. */
+    for (int i = item-1; i < count-1; i++)
+    {
+        strcpy(name[i], name[i+1]);
+        strcpy(category[i], category[i+1]);
+        quantity[i] = quantity[i+1];
+        price[i] = price[i+1];
+    }
+    count--;
+    printf("Item deleted successfully.\n");
+}
+
+void showItem(int i)
+{
+    printf("\nItem number: %d\nName: %s\nCategory: %s\nQuantity: %d\nUnit price: %.2f\n",
+           i+1, name[i], category[i], quantity[i], price[i]);
+}
+
+void searchStock(void)
+{
+    int option, item, found = 0;
+    char searchName[50];
+    if (count == 0)
+    {
+        printf("No stock items available.\n");
+        return;
+    }
+    printf("1. Search by name\n2. Search by item number\n");
+    if (!readInt("Enter choice: ", &option)) option = 0;
+    if (option == 1)
+    {
+        if (!readText("Enter item name: ", searchName)) return;
+        for (int i = 0; i < count; i++)
+            if (strcmp(name[i], searchName) == 0)
+            {
+                showItem(i);
+                found = 1;
+            }
+        if (!found) printf("Item not found.\n");
+    }
+    else if (option == 2)
+    {
+        if (!readInt("Enter item number: ", &item) || item < 1 || item > count)
+            printf("Item not found.\n");
+        else
+            showItem(item-1);
+    }
+    else printf("Invalid choice.\n");
+}
+
+int main(void)
 {
     int choice = 0;
-
     do
     {
         printf("\n--- Stock Management System ---\n");
-        printf("1. Add stock item\n");
-        printf("2. View all stock items\n");
-        printf("3. Update stock\n");
-        printf("4. View low-stock items\n");
-        printf("5. View stock value summary\n");
-        printf("8. Exit\n");
-
-        printf("\nEnter your choice: ");
-
-        if (scanf("%d", &choice) != 1)
+        printf("1. Add stock item\n2. View all stock items\n3. Update stock\n");
+        printf("4. View low-stock items\n5. View stock value summary\n");
+        printf("6. Delete stock item\n7. Search stock item\n8. Exit\n");
+        if (!readInt("Enter your choice: ", &choice))
         {
-            if (feof(stdin))
-                break;
-
-            clearInput();
+            if (feof(stdin)) break;
             printf("Invalid choice.\n");
             continue;
         }
-
-        clearInput();
-
         switch (choice)
         {
-            case 1:
-                addStock();
-                break;
-
-            case 2:
-                viewStock();
-                break;
-
-            case 3:
-                updateStock();
-                break;
-
-            case 4:
-                lowStock();
-                break;
-
-            case 5:
-                stockSummary();
-                break;
-
-            case 8:
-                printf("Program closed.\n");
-                break;
-
-            default:
-                printf("Invalid choice.\n");
+            case 1: addStock(); break;
+            case 2: viewStock(); break;
+            case 3: updateStock(); break;
+            case 4: lowStock(); break;
+            case 5: stockSummary(); break;
+            case 6: deleteStock(); break;
+            case 7: searchStock(); break;
+            case 8: printf("Program closed.\n"); break;
+            default: printf("Invalid choice.\n");
         }
-
     } while (choice != 8);
-
     return 0;
 }
